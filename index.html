@@ -764,6 +764,43 @@ footer p { font-size:0.78rem; color:rgba(255,255,255,0.35); }
   .cta-section { padding:4rem 1.5rem; }
   .sun-deco { display:none; }
 }
+/* ── ARTIST CHIPS ── */
+.artists-section {
+  margin-bottom: 3.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(15,35,54,0.08);
+}
+.artist-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.artist-chip {
+  background: var(--sky);
+  color: var(--ocean-deep);
+  border: 1px solid rgba(26,111,168,0.2);
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+  white-space: nowrap;
+  user-select: none;
+}
+.artist-chip:hover {
+  background: var(--ocean);
+  color: white;
+  border-color: var(--ocean);
+}
+.artist-chip.active {
+  background: var(--coral);
+  color: white;
+  border-color: var(--coral);
+}
+.setlist-header {
+  margin-bottom: 1rem;
+}
 </style>
 </head>
 <body>
@@ -774,7 +811,7 @@ footer p { font-size:0.78rem; color:rgba(255,255,255,0.35); }
   <ul class="nav-links" id="navLinks">
     <li><a onclick="showPage('home')" class="active" data-page="home">Home</a></li>
     <li><a onclick="showPage('videos')" data-page="videos">Videos</a></li>
-    <li><a onclick="showPage('songs')" data-page="songs">Song List</a></li>
+    <li><a onclick="showPage('songs')" data-page="songs">Setlist</a></li>
     <li><a onclick="showPage('tour')" data-page="tour">Dates</a></li>
     <li><a onclick="showPage('contact')" data-page="contact" class="nav-book">Book Me</a></li>
   </ul>
@@ -796,7 +833,7 @@ footer p { font-size:0.78rem; color:rgba(255,255,255,0.35); }
         <span class="name">Matt Minich</span>
         <span class="accent">Good Vibes. Live.</span>
       </h1>
-      <p class="hero-sub">Acoustic guitar covers that turn any crowd into a choir. Classic rock foundations with fresh takes on modern pop &amp; hip-hop — for parties, bars &amp; beach events across the South Bay.</p>
+      <p class="hero-sub">Less performance, more gathering. Matt listens as much as he plays — feeling the pulse of the room, then pulling every voice in at exactly the right moment.</p>
       <div class="hero-tags">
         <span class="hero-tag">🎵 150 Songs</span>
         <span class="hero-tag">📍 Hermosa · Redondo · Manhattan · Torrance · El Segundo</span>
@@ -821,9 +858,9 @@ footer p { font-size:0.78rem; color:rgba(255,255,255,0.35); }
     </div>
     <div class="about-text">
       <div class="section-eyebrow">About Matt</div>
-      <h2 class="section-title">The Guy Who Gets<br><em>Everyone Singing</em></h2>
-      <p>Matt Minich is a South Bay acoustic guitarist who's been turning backyards, bars, and beach parties into singalong sessions for years. His sets are rooted in classic rock — Tom Petty, the Grateful Dead, Van Morrison, the Eagles — but Matt brings his own spin to modern pop and hip-hop hits too, making every setlist feel fresh and surprising.</p>
-      <p>What makes Matt stand out isn't just the music — it's the energy. He reads the room, connects with the crowd, and knows exactly when to cue everyone to sing along. Every show feels like a living room session with your favorite songs.</p>
+      <h2 class="section-title">Not a Show.<br><em>A Gathering.</em></h2>
+      <p>What makes Matt unforgettable isn't just the music — it's the energy he carries into the room. He listens as much as he plays, feeling the pulse of the crowd and knowing exactly when to draw every voice in. Each show feels less like a performance and more like a gathering — your favorite song, shared as if you were all sitting together in the living room.</p>
+      <p>Matt's sets are rooted in classic rock — Tom Petty, the Grateful Dead, Van Morrison, the Eagles — but he brings his own acoustic spin to modern pop and hip-hop too. The setlist shifts with the room. He's not playing <em>at</em> you. He's playing <em>with</em> you.</p>
       <p>Matt performs regularly throughout the South Bay — Redondo Beach, Hermosa Beach, Manhattan Beach, El Segundo, Torrance, and beyond.</p>
       <div class="about-stats">
         <div class="stat"><span class="num">150</span><span class="lbl">Songs</span></div>
@@ -837,7 +874,7 @@ footer p { font-size:0.78rem; color:rgba(255,255,255,0.35); }
   <section class="mosaic-section">
     <div class="mosaic-header">
       <div class="section-eyebrow" style="text-align:center;">Gallery</div>
-      <h2 class="section-title" style="text-align:center;">Life on Stage</h2>
+      <h2 class="section-title" style="text-align:center;">Every Room<br><em>Becomes the Living Room</em></h2>
     </div>
     <div class="mosaic" id="photoMosaic"></div>
   </section>
@@ -851,17 +888,17 @@ footer p { font-size:0.78rem; color:rgba(255,255,255,0.35); }
     <div class="testi-grid" style="position:relative;z-index:1;">
       <div class="testi-card">
         <div class="stars">★★★★★</div>
-        <p>"Matt was absolutely incredible at our block party. He had every single person singing along within the first song. We're booking him again for sure."</p>
+        <p>"I've been to a lot of backyard parties with live music. Most of them feel like background noise. Matt's set felt like the whole party stopped and became one thing. People who had never met were singing together by the second song."</p>
         <div class="testi-name">Sarah K. — Redondo Beach</div>
       </div>
       <div class="testi-card">
         <div class="stars">★★★★★</div>
-        <p>"We hired Matt for our Friday night live music series and the guest feedback has been phenomenal. Professional, fun, and genuinely talented."</p>
+        <p>"Our guests keep asking when he's coming back. Matt doesn't just play music — he reads the room in real time. By the end of the night he had our regulars and first-timers all singing the same chorus. That's a rare thing."</p>
         <div class="testi-name">Tony M. — Restaurant Owner, Hermosa Beach</div>
       </div>
       <div class="testi-card">
         <div class="stars">★★★★★</div>
-        <p>"Best birthday entertainment we've ever had. He knew exactly how to work the crowd. Hotel California had absolutely everyone on their feet."</p>
+        <p>"It didn't feel like hired entertainment. It felt like a friend showed up with a guitar and turned our birthday party into something we'll be talking about for years. Hotel California at full crowd volume — I still get chills."</p>
         <div class="testi-name">Jen R. — Manhattan Beach</div>
       </div>
     </div>
@@ -870,8 +907,8 @@ footer p { font-size:0.78rem; color:rgba(255,255,255,0.35); }
   <!-- BOOKING CTA -->
   <section class="cta-section">
     <div class="section-eyebrow" style="text-align:center;">Available for Hire</div>
-    <h2 class="section-title" style="text-align:center;">Ready to Book Matt?</h2>
-    <p>Bring great live music to your event — Matt brings his own PA and plays 1–4 hour sets tailored to your crowd.</p>
+    <h2 class="section-title" style="text-align:center;">Bring That Energy<br><em>To Your Event</em></h2>
+    <p>Matt shows up, reads the room, and turns your guests into the band. Full PA included — he can also MC and DJ. Just bring the people.</p>
     <div class="cta-types">
       <span class="cta-type">🏡 House Parties</span>
       <span class="cta-type">🍺 Bars &amp; Restaurants</span>
@@ -889,7 +926,7 @@ footer p { font-size:0.78rem; color:rgba(255,255,255,0.35); }
   <div class="page-header">
     <div class="section-eyebrow">Live Performances</div>
     <h1>Watch Matt Live</h1>
-    <p>A collection of live performances and covers from around the South Bay.</p>
+    <p>See what it looks like when a room stops being an audience and starts being a band.</p>
   </div>
   <div class="videos-grid">
     <div class="video-card">
@@ -915,12 +952,23 @@ footer p { font-size:0.78rem; color:rgba(255,255,255,0.35); }
 <div class="page" id="page-songs">
   <div class="page-header">
     <div class="section-eyebrow">Repertoire</div>
-    <h1>Song List</h1>
+    <h1>Setlist</h1>
     <p>150 songs and growing — classic rock foundations with Matt's acoustic spin on modern pop &amp; hip-hop. Built for singalongs.</p>
   </div>
   <div class="songs-content">
-    <div class="search-wrap">
-      <input type="text" id="songSearch" placeholder="Search songs or artists..." oninput="filterSongs()">
+
+    <!-- ARTIST CHIPS -->
+    <div class="artists-section">
+      <div class="section-eyebrow" style="margin-bottom:1rem;">Artists</div>
+      <div class="artist-chips" id="artistChips"></div>
+    </div>
+
+    <!-- FULL SONG TABLE -->
+    <div class="setlist-header">
+      <div class="section-eyebrow" style="margin-bottom:1rem;">Full Setlist</div>
+      <div class="search-wrap">
+        <input type="text" id="songSearch" placeholder="Search songs or artists..." oninput="filterSongs()">
+      </div>
     </div>
     <table class="songs-table">
       <thead>
@@ -940,7 +988,7 @@ footer p { font-size:0.78rem; color:rgba(255,255,255,0.35); }
   <div class="page-header">
     <div class="section-eyebrow">Upcoming Shows</div>
     <h1>Tour Dates</h1>
-    <p>Matt plays bars, restaurants &amp; private events throughout the South Bay.</p>
+    <p>Matt plays bars, restaurants &amp; private events throughout the South Bay. Every show is different — because every crowd is different.</p>
   </div>
   <div class="tour-content">
     <p>Check back for updates, or <a href="#" onclick="showPage('contact')" style="color:var(--ocean);font-weight:500;">get in touch</a> to request a performance at your venue or event.</p>
@@ -956,9 +1004,9 @@ footer p { font-size:0.78rem; color:rgba(255,255,255,0.35); }
   </div>
   <div class="contact-wrap">
     <div class="contact-info">
-      <div class="section-eyebrow">Let's Make Music Happen</div>
-      <h2 class="section-title" style="font-size:1.7rem;">Available for<br><em>Any Occasion</em></h2>
-      <p>From backyard parties to restaurant residencies, Matt brings the songs everyone loves to any South Bay setting. Full PA system included — Matt can also MC and DJ your event.</p>
+      <div class="section-eyebrow">Let's Make Something Special</div>
+      <h2 class="section-title" style="font-size:1.7rem;">Your Event.<br><em>Everyone Singing.</em></h2>
+      <p>Matt doesn't show up and perform at your guests — he shows up and plays <em>with</em> them. Tell him about your event and he'll tailor the energy, the setlist, and the vibe to make it feel like it was made just for your crowd.</p>
       <div class="contact-detail"><div class="c-icon">📍</div><div>South Bay, Los Angeles, CA<br><small style="opacity:0.7;">Redondo, Hermosa, Manhattan, El Segundo, Torrance &amp; beyond</small></div></div>
       <div class="contact-detail"><div class="c-icon">✉️</div><span>matt@mattminich.com</span></div>
       <div class="contact-detail"><div class="c-icon">🎸</div><span>Full PA system included · Can MC &amp; DJ events · 1–4 hour sets</span></div>
@@ -1047,8 +1095,37 @@ function showPage(page) {
 function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
 function closeMenu() { document.getElementById('navLinks').classList.remove('open'); }
 
-// ── SONGS ──
+// ── SONGS & ARTIST CHIPS ──
 let sortDir = { title:1, artist:1 };
+let activeArtist = null;
+
+// Build deduplicated sorted artist list
+const artists = [...new Set(SONGS.map(([a]) => a))].sort((a,b) => a.localeCompare(b));
+
+// Render artist chips
+const chipsEl = document.getElementById('artistChips');
+artists.forEach(artist => {
+  const chip = document.createElement('button');
+  chip.className = 'artist-chip';
+  chip.textContent = artist;
+  chip.addEventListener('click', () => {
+    if (activeArtist === artist) {
+      // Deselect — show all
+      activeArtist = null;
+      document.querySelectorAll('.artist-chip').forEach(c => c.classList.remove('active'));
+      document.getElementById('songSearch').value = '';
+      filterSongs();
+    } else {
+      activeArtist = artist;
+      document.querySelectorAll('.artist-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      document.getElementById('songSearch').value = '';
+      filterSongs();
+    }
+  });
+  chipsEl.appendChild(chip);
+});
+
 function renderSongs(list) {
   document.getElementById('songsBody').innerHTML = list.map(([a,t]) =>
     `<tr><td>${t}</td><td>${a}</td></tr>`).join('');
@@ -1056,7 +1133,17 @@ function renderSongs(list) {
 }
 function filterSongs() {
   const q = document.getElementById('songSearch').value.toLowerCase();
-  renderSongs(SONGS.filter(([a,t]) => a.toLowerCase().includes(q) || t.toLowerCase().includes(q)));
+  let filtered = SONGS;
+  if (activeArtist) {
+    filtered = filtered.filter(([a]) => a === activeArtist);
+  }
+  if (q) {
+    filtered = filtered.filter(([a,t]) => a.toLowerCase().includes(q) || t.toLowerCase().includes(q));
+    // Clear artist chip when typing
+    activeArtist = null;
+    document.querySelectorAll('.artist-chip').forEach(c => c.classList.remove('active'));
+  }
+  renderSongs(filtered);
 }
 function sortSongs(f) {
   const idx = f==='title'?1:0;
